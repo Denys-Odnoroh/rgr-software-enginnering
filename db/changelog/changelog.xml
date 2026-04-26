@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:mongodb="http://www.liquibase.org/xml/ns/mongodb"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+        http://www.liquibase.org/xml/ns/mongodb
+        http://www.liquibase.org/xml/ns/mongodb/liquibase-mongodb-latest.xsd">
+
+    <changeSet id="1-create-users-collection" author="denys">
+        <mongodb:createCollection collectionName="users"/>
+        <rollback>
+            <mongodb:dropCollection collectionName="users"/>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="2-create-users-index" author="denys">
+        <mongodb:createIndex collectionName="users">
+            <mongodb:keys>{ "surname": 1, "name": 1 }</mongodb:keys>
+            <mongodb:options>{ "name": "idx_users_full_name" }</mongodb:options>
+        </mongodb:createIndex>
+        <rollback>
+            <mongodb:dropIndex collectionName="users">
+                <mongodb:keys>{ "surname": 1, "name": 1 }</mongodb:keys>
+            </mongodb:dropIndex>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="3-insert-10-users-final" author="denys">
+        <mongodb:insertMany collectionName="users">
+            <mongodb:documents>
+                <![CDATA[
+                [
+                  { "surname": "Коваленко", "name": "Олександр", "fathername": "Іванович", "age": 29 },
+                  { "surname": "Петренко", "name": "Марія", "fathername": "Миколаївна", "age": 34 },
+                  { "surname": "Шевчук", "name": "Дмитро", "fathername": "Олегович", "age": 41 },
+                  { "surname": "Бойко", "name": "Анна", "fathername": "Сергіївна", "age": 26 },
+                  { "surname": "Ткаченко", "name": "Максим", "fathername": "Петрович", "age": 38 },
+                  { "surname": "Кравченко", "name": "Олена", "fathername": "Іванівна", "age": 31 },
+                  { "surname": "Мельник", "name": "Сергій", "fathername": "Андрійович", "age": 45 },
+                  { "surname": "Мороз", "name": "Юлія", "fathername": "Олексіївна", "age": 27 },
+                  { "surname": "Лисенко", "name": "Андрій", "fathername": "Миколайович", "age": 33 },
+                  { "surname": "Поліщук", "name": "Катерина", "fathername": "Сергіївна", "age": 24 }
+                ]
+                ]]>
+            </mongodb:documents>
+        </mongodb:insertMany>
+        <rollback>
+            <mongodb:runCommand>
+                <mongodb:command>
+                    <![CDATA[
+                    {
+                      "delete": "users",
+                      "deletes": [{ "q": { "surname": { "$exists": true } }, "limit": 0 }]
+                    }
+                    ]]>
+                </mongodb:command>
+            </mongodb:runCommand>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,13 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\.github",
+    "\\.github\\workflows",
+    "\\db",
+    "\\db\\changelog",
+    "\\k6",
+    "\\public"
+  ],
+  "SelectedNode": "\\db\\changelog\\changelog.xml",
+  "PreviewInSolutionExplorer": false
+}
